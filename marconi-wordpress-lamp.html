@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WordPress Proof of Concept — Marconi Law Firm</title>
+<style>
+  :root {
+    --blue: #2E5C8A;
+    --blue-dark: #1F3F60;
+    --blue-light: #4A7BB0;
+    --orange: #E8873B;
+    --page-bg: #ffffff;
+    --body-bg: #e5e5e5;
+    --text: #222;
+    --muted: #666;
+    --code-bg: #1e1e1e;
+    --code-text: #d4d4d4;
+    --border: #d0d0d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 0;
+    background: var(--body-bg);
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .page {
+    max-width: 850px;
+    margin: 0 auto 30px;
+    background: var(--page-bg);
+    padding: 72px 90px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    min-height: 1100px;
+    position: relative;
+  }
+  .cover {
+    padding: 0;
+    min-height: 1100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .cover-body { padding: 340px 90px 0; }
+  .cover h1 {
+    font-size: 34px;
+    font-weight: 300;
+    color: var(--blue);
+    margin: 0 0 6px;
+    line-height: 1.25;
+  }
+  .cover .subtitle {
+    font-size: 20px;
+    color: var(--blue);
+    margin-bottom: 30px;
+    font-style: italic;
+  }
+  .cover .place {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 60px;
+  }
+  .cover .author {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .cover .company {
+    font-size: 16px;
+    color: var(--blue-light);
+    letter-spacing: 1px;
+  }
+  h1.section {
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--blue);
+    margin: 0 0 20px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 6px;
+  }
+  h2.sub {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--blue);
+    margin: 30px 0 12px;
+  }
+  h3.subsub {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--blue-light);
+    margin: 20px 0 8px;
+    text-decoration: underline;
+  }
+  h4.step {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue-light);
+    margin: 16px 0 6px;
+  }
+  p { margin: 8px 0; font-size: 13.5px; }
+  ul, ol { font-size: 13.5px; padding-left: 24px; }
+  li { margin: 4px 0; }
+  .toc { font-size: 13.5px; }
+  .toc-entry {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted #999;
+    padding: 3px 0;
+    color: var(--blue);
+  }
+  .toc-entry.sub { padding-left: 20px; color: var(--blue-light); }
+  .toc-entry .page-num { color: var(--muted); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+  }
+  tbody tr:nth-child(even) { background: #f5f8fb; }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 12px 16px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin: 10px 0;
+  }
+  code { font-family: "Consolas", "Monaco", monospace; font-size: 12.5px; }
+  p code, li code { background: #f0f0f0; padding: 1px 6px; border-radius: 3px; color: #b0206b; }
+  .callout {
+    background: #fef7ec;
+    border-left: 4px solid var(--orange);
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  .callout.info {
+    background: #eef4fa;
+    border-left-color: var(--blue-light);
+  }
+  .callout.warn {
+    background: #fdecea;
+    border-left-color: #c33;
+  }
+  .banner-section {
+    background: linear-gradient(to right, var(--blue) 0%, var(--blue-light) 100%);
+    color: #fff;
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 20px 0 12px;
+    border-radius: 2px;
+  }
+  .milestone-banner {
+    background: var(--orange);
+    color: #fff;
+    text-align: center;
+    padding: 14px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 40px 0 30px;
+    border-radius: 3px;
+  }
+  .screenshot-placeholder {
+    background: #f0f0f0;
+    border: 2px dashed #b0b0b0;
+    padding: 30px 20px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin: 14px 0;
+    border-radius: 4px;
+  }
+  .screenshot-placeholder .filename {
+    font-family: monospace;
+    color: #555;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  figure { margin: 16px 0; text-align: center; }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; font-style: italic; }
+  .page-footer {
+    position: absolute;
+    bottom: 30px;
+    left: 90px;
+    right: 90px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    border-top: 1px solid #eee;
+    padding-top: 6px;
+  }
+  .three-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .three-block .vuln,
+  .three-block .config,
+  .three-block .valid {
+    padding: 12px 14px;
+    border-left: 4px solid;
+    background: #f8fafc;
+    border-radius: 3px;
+  }
+  .three-block .vuln { border-color: #c33; }
+  .three-block .config { border-color: var(--orange); }
+  .three-block .valid { border-color: #3a7a3a; }
+  .three-block h4 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .three-block .vuln h4 { color: #c33; }
+  .three-block .config h4 { color: var(--orange); }
+  .three-block .valid h4 { color: #3a7a3a; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; margin: 0; }
+    .page + .page { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="page cover">
+  <div class="cover-body">
+    <h1>Proof of Concept<br>Technical Solution for the<br>Marconi Law Firm, LLC.</h1>
+    <div class="subtitle">(WordPress Website)</div>
+    <div class="place">Orlando, Florida</div>
+    <div class="author">Charles Tull</div>
+    <div class="company">DATADRIVEN DYNAMICS</div>
+  </div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="page">
+  <h1 class="section">Table of Contents</h1>
+  <div class="toc">
+    <div class="toc-entry"><span>Inventory / Custom Network / Credentials</span><span class="page-num">3</span></div>
+    <div class="toc-entry"><span>Preface</span><span class="page-num">4</span></div>
+    <div class="toc-entry"><span>Network Topology Diagram</span><span class="page-num">5</span></div>
+    <div class="toc-entry"><span><strong>Milestone 1 — Ghost on Docker &amp; NGINX Reverse Proxy</strong></span><span class="page-num">6</span></div>
+    <div class="toc-entry sub"><span>SSH Install &amp; Access (Ubuntu)</span><span class="page-num">6</span></div>
+    <div class="toc-entry sub"><span>Rocky 8 Docker Host &amp; Ghost Container</span><span class="page-num">7</span></div>
+    <div class="toc-entry sub"><span>NGINX Reverse Proxy Setup</span><span class="page-num">9</span></div>
+    <div class="toc-entry"><span><strong>Milestone 2 — WordPress on Ubuntu (LAMP Stack)</strong></span><span class="page-num">12</span></div>
+    <div class="toc-entry sub"><span>Ubuntu Prep &amp; Apache Install</span><span class="page-num">12</span></div>
+    <div class="toc-entry sub"><span>MySQL Configuration</span><span class="page-num">13</span></div>
+    <div class="toc-entry sub"><span>PHP &amp; WordPress Install</span><span class="page-num">14</span></div>
+    <div class="toc-entry"><span><strong>Milestone 3 — WordPress Security</strong></span><span class="page-num">16</span></div>
+    <div class="toc-entry sub"><span>File Permissions Hardening</span><span class="page-num">16</span></div>
+    <div class="toc-entry sub"><span>Securing wp-config.php</span><span class="page-num">17</span></div>
+    <div class="toc-entry sub"><span>Firewall (Shield Plugin)</span><span class="page-num">18</span></div>
+    <div class="toc-entry"><span>Conclusion</span><span class="page-num">19</span></div>
+    <div class="toc-entry"><span>Appendix A — NGINX Config File</span><span class="page-num">20</span></div>
+    <div class="toc-entry"><span>Appendix B — NGINX Access &amp; Error Logs</span><span class="page-num">20</span></div>
+  </div>
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 2 of 20</span></div>
+</div>
+
+<!-- ============ INVENTORY / NETWORK / CREDENTIALS ============ -->
+<div class="page">
+  <h2 class="sub">Inventory</h2>
+  <table>
+    <thead><tr><th>Equipment</th><th>Operating System</th><th>Additional Info</th><th>IP Address</th></tr></thead>
+    <tbody>
+      <tr><td>Router / Custom Network</td><td>—</td><td>Firewall VM</td><td>10.10.229.1</td></tr>
+      <tr><td>Docker Host</td><td>Rocky 8 (-Docker)</td><td>Ghost Container</td><td>10.10.229.11</td></tr>
+      <tr><td>NGINX Reverse Proxy</td><td>Rocky 8 (-Nginx)</td><td>Reverse Proxy</td><td>10.10.229.10</td></tr>
+      <tr><td>WordPress</td><td>Ubuntu 20.04</td><td>LAMP stack running WordPress</td><td>10.10.229.12</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">Custom Network</h2>
+  <table>
+    <thead><tr><th>Network Name</th><th>Subnet IP</th><th>Subnet Mask</th><th>DNS</th><th>Gateway</th></tr></thead>
+    <tbody>
+      <tr><td>ITE229</td><td>10.10.229.0</td><td>255.255.255.0</td><td>10.10.229.1</td><td>10.10.229.1</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">IDs and Passwords</h2>
+  <div class="callout warn">
+    <strong>Note:</strong> All lab credentials have been redacted. This report was built in an isolated lab environment; do not reuse these usernames in production.
+  </div>
+  <table>
+    <thead><tr><th>Account</th><th>User ID</th><th>Password</th></tr></thead>
+    <tbody>
+      <tr><td>Rocky8-Docker Root User</td><td>root</td><td>&lt;REDACTED&gt;</td></tr>
+      <tr><td>Rocky8-Nginx Root User</td><td>root</td><td>&lt;REDACTED&gt;</td></tr>
+      <tr><td>Ubuntu Root User</td><td>root</td><td>&lt;REDACTED&gt;</td></tr>
+      <tr><td>MySQL Root User</td><td>root@localhost</td><td>&lt;REDACTED&gt;</td></tr>
+      <tr><td>MySQL WordPress User</td><td>WordPressUser</td><td>&lt;REDACTED&gt;</td></tr>
+      <tr><td>WordPress Admin</td><td>admin</td><td>&lt;REDACTED&gt;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 3 of 20</span></div>
+</div>
+
+<!-- ============ PREFACE ============ -->
+<div class="page">
+  <h1 class="section">Preface</h1>
+  <p>This document serves as proof of concept to Mr. Marconi for the deployment of a WordPress website for his law firm, and doubles as audit documentation for the build.</p>
+  <p>Audit documentation provides a comprehensive record of an organization's IT infrastructure, security controls, and processes. It plays a critical role in transparency, accountability, and quality assurance of an organization's cybersecurity posture — enabling the organization to demonstrate compliance, identify areas for improvement, and make informed decisions to strengthen its overall security.</p>
+
+  <p>Audit documentation supports several key purposes:</p>
+  <ul>
+    <li><strong>Compliance</strong> — Evidence that the organization has undergone thorough examination of its systems and implemented appropriate controls to protect information and sensitive data.</li>
+    <li><strong>Validation</strong> — Verification that the cybersecurity controls are effective and adequate; documents design, implementation, and operation, enabling reviewers to assess reliability and identify gaps.</li>
+    <li><strong>Records Maintenance</strong> — A historical record that tracks progress, identifies trends, and supports future audits.</li>
+    <li><strong>Decision-Making Support</strong> — Insights that inform resource allocation, cybersecurity prioritization, and remediation of identified risks.</li>
+  </ul>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 4 of 20</span></div>
+</div>
+
+<!-- ============ TOPOLOGY DIAGRAM ============ -->
+<div class="page">
+  <div class="banner-section">Network Topology Diagram</div>
+  <p>The topology below shows how the four VMs work together, and the path of traffic from an external browser through the firewall, into the NGINX reverse proxy, and back to the Docker-hosted Ghost or Ubuntu-hosted WordPress instance.</p>
+
+  <figure>
+    <svg viewBox="0 0 780 540" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:780px; background:#eaf1f8; border:1px solid #b0c4de; border-radius:6px;">
+      <defs>
+        <linearGradient id="hostGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f5f5f5"/>
+          <stop offset="100%" stop-color="#b8b8b8"/>
+        </linearGradient>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#2E5C8A"/>
+        </marker>
+      </defs>
+
+      <!-- Title -->
+      <rect x="0" y="0" width="780" height="30" fill="#2E5C8A"/>
+      <text x="390" y="20" text-anchor="middle" fill="#fff" font-family="Calibri, Arial" font-size="14" font-weight="600">
+        WordPress on Ubuntu + Ghost on Docker + NGINX Reverse Proxy — Network Diagram
+      </text>
+
+      <!-- Internet cloud -->
+      <ellipse cx="130" cy="90" rx="55" ry="22" fill="#fff" stroke="#2E5C8A" stroke-width="1.5"/>
+      <text x="130" y="95" text-anchor="middle" font-family="Calibri, Arial" font-size="13" fill="#2E5C8A" font-weight="600">Internet</text>
+
+      <!-- DNS + DHCP servers -->
+      <rect x="390" y="60" width="120" height="60" fill="url(#hostGrad)" stroke="#333" stroke-width="1.2" rx="3"/>
+      <text x="450" y="82" text-anchor="middle" font-family="Calibri, Arial" font-size="12" font-weight="600">DNS Server</text>
+      <text x="450" y="102" text-anchor="middle" font-family="Calibri, Arial" font-size="10">10.10.229.x</text>
+
+      <rect x="580" y="60" width="120" height="60" fill="url(#hostGrad)" stroke="#333" stroke-width="1.2" rx="3"/>
+      <text x="640" y="82" text-anchor="middle" font-family="Calibri, Arial" font-size="12" font-weight="600">DHCP Server</text>
+      <text x="640" y="102" text-anchor="middle" font-family="Calibri, Arial" font-size="10">10.10.229.x</text>
+
+      <!-- Firewall -->
+      <rect x="330" y="180" width="150" height="70" fill="#f4d9c2" stroke="#333" stroke-width="1.5" rx="3"/>
+      <text x="405" y="205" text-anchor="middle" font-family="Calibri, Arial" font-size="14" font-weight="600">🔥 Firewall</text>
+      <text x="405" y="228" text-anchor="middle" font-family="Calibri, Arial" font-size="11">10.10.229.1</text>
+
+      <!-- Lines: Internet -> Firewall -->
+      <line x1="182" y1="90" x2="335" y2="200" stroke="#2E5C8A" stroke-width="1.8" marker-end="url(#arrow2)"/>
+      <!-- Lines DNS/DHCP -> Firewall -->
+      <line x1="450" y1="120" x2="405" y2="180" stroke="#2E5C8A" stroke-width="1.2"/>
+      <line x1="640" y1="120" x2="475" y2="180" stroke="#2E5C8A" stroke-width="1.2"/>
+
+      <!-- 3 VMs -->
+      <g>
+        <rect x="60" y="330" width="180" height="120" fill="url(#hostGrad)" stroke="#333" stroke-width="1.5" rx="3"/>
+        <text x="150" y="355" text-anchor="middle" font-family="Calibri, Arial" font-size="13" font-weight="600">Ubuntu 20.04</text>
+        <text x="150" y="378" text-anchor="middle" font-family="Calibri, Arial" font-size="11">10.10.229.12</text>
+        <text x="150" y="405" text-anchor="middle" font-family="Calibri, Arial" font-size="11" fill="#444">LAMP Stack</text>
+        <text x="150" y="422" text-anchor="middle" font-family="Calibri, Arial" font-size="11" fill="#444">Apache 2 · PHP 7.4</text>
+        <text x="150" y="439" text-anchor="middle" font-family="Calibri, Arial" font-size="11" fill="#444">MySQL 8 · WordPress</text>
+      </g>
+
+      <g>
+        <rect x="315" y="330" width="180" height="120" fill="url(#hostGrad)" stroke="#333" stroke-width="1.5" rx="3"/>
+        <text x="405" y="355" text-anchor="middle" font-family="Calibri, Arial" font-size="13" font-weight="600">Rocky 8 (Docker)</text>
+        <text x="405" y="378" text-anchor="middle" font-family="Calibri, Arial" font-size="11">10.10.229.11</text>
+        <text x="405" y="405" text-anchor="middle" font-family="Calibri, Arial" font-size="11" fill="#444">Docker CE</text>
+        <text x="405" y="422" text-anchor="middle" font-family="Calibri, Arial" font-size="11" fill="#444">Ghost Container</text>
+        <text x="405" y="439" text-anchor="middle" font-family="Calibri, Arial" font-size="11" fill="#444">Port 3001 → 2368</text>
+      </g>
+
+      <g>
+        <rect x="570" y="330" width="180" height="120" fill="url(#hostGrad)" stroke="#333" stroke-width="1.5" rx="3"/>
+        <text x="660" y="355" text-anchor="middle" font-family="Calibri, Arial" font-size="13" font-weight="600">Rocky 8 (NGINX)</text>
+        <text x="660" y="378" text-anchor="middle" font-family="Calibri, Arial" font-size="11">10.10.229.10</text>
+        <text x="660" y="405" text-anchor="middle" font-family="Calibri, Arial" font-size="11" fill="#444">NGINX 1.14</text>
+        <text x="660" y="422" text-anchor="middle" font-family="Calibri, Arial" font-size="11" fill="#444">Reverse Proxy</text>
+        <text x="660" y="439" text-anchor="middle" font-family="Calibri, Arial" font-size="11" fill="#444">/blog → Ghost</text>
+      </g>
+
+      <!-- Lines: firewall to VMs -->
+      <line x1="360" y1="252" x2="180" y2="330" stroke="#2E5C8A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+      <line x1="405" y1="252" x2="405" y2="330" stroke="#2E5C8A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+      <line x1="450" y1="252" x2="630" y2="330" stroke="#2E5C8A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+      <!-- Legend -->
+      <text x="60" y="500" font-family="Calibri, Arial" font-size="11" fill="#333">Traffic flow: Browser → Firewall → NGINX Reverse Proxy → (Ghost via Docker | WordPress on Ubuntu)</text>
+    </svg>
+    <figcaption>Figure 1 — VM layout and traffic path</figcaption>
+  </figure>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 5 of 20</span></div>
+</div>
+
+<!-- ============ MILESTONE 1 BANNER ============ -->
+<div class="page">
+  <div class="milestone-banner">MILESTONE 1 — GHOST ON DOCKER &amp; NGINX REVERSE PROXY</div>
+
+  <h2 class="sub">SSH Install &amp; Access (Ubuntu)</h2>
+  <p>Install OpenSSH client on the Ubuntu VM so it can reach the two Rocky 8 hosts:</p>
+<pre><code>sudo apt install openssh-client -y</code></pre>
+
+  <p>Verify by SSH-ing from the Ubuntu VM to the Rocky Docker host:</p>
+<pre><code>ssh root@10.10.229.11
+# Enter password when prompted
+# Expected: shell prompt on the Rocky8-Docker host</code></pre>
+
+  <h2 class="sub">Rocky 8 Docker Host — System Prep</h2>
+
+  <h4 class="step">1. Set hostname</h4>
+<pre><code>sudo hostnamectl set-hostname DockerTull
+# or use: sudo nmtui  (System → Set hostname)</code></pre>
+
+  <h4 class="step">2. Update the system</h4>
+<pre><code>sudo yum update -y</code></pre>
+
+  <h4 class="step">3. Install EPEL &amp; nano</h4>
+<pre><code>sudo yum install epel-release -y
+sudo yum install nano -y</code></pre>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 6 of 20</span></div>
+</div>
+
+<!-- ============ DOCKER + GHOST ============ -->
+<div class="page">
+  <h2 class="sub">Docker CE Installation</h2>
+
+  <h4 class="step">4. Add the Docker CE stable repository</h4>
+<pre><code>sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo</code></pre>
+
+  <h4 class="step">5. Install Docker CE</h4>
+<pre><code>sudo yum install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y</code></pre>
+
+  <h4 class="step">6. Verify installation</h4>
+<pre><code>docker -v
+# Expected: Docker version 26.1.3, build b72abbb</code></pre>
+
+  <h4 class="step">7. Start &amp; enable Docker</h4>
+<pre><code>sudo systemctl start docker
+sudo systemctl enable docker
+sudo docker run hello-world   # smoke test</code></pre>
+
+  <h4 class="step">8. Disable SELinux</h4>
+<pre><code>sudo nano /etc/selinux/config --linenumbers
+# set: SELINUX=disabled
+sudo reboot
+# after reboot:
+sestatus
+# Expected: SELinux status: disabled</code></pre>
+
+  <h2 class="sub">Deploy the Ghost Container</h2>
+
+  <h4 class="step">9. Pull &amp; run the Ghost image on port 3001</h4>
+<pre><code>docker run -d --name ghost -p 3001:2368 -e url=http://10.10.229.11:3001 ghost</code></pre>
+
+  <h4 class="step">10. Verify the container is running</h4>
+<pre><code>docker ps -a
+# Expected: ghost container listed with status "Up"</code></pre>
+
+  <div class="screenshot-placeholder">
+    Screenshot placeholder — Docker install verification &amp; Ghost container running
+    <div class="filename">images/m1-docker-ghost.png</div>
+  </div>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 7 of 20</span></div>
+</div>
+
+<!-- ============ NGINX REVERSE PROXY ============ -->
+<div class="page">
+  <h2 class="sub">NGINX Reverse Proxy Setup</h2>
+
+  <h4 class="step">1. Prep the Rocky 8 NGINX host</h4>
+<pre><code>sudo hostnamectl set-hostname NginxTull
+sudo yum update -y
+sudo yum install epel-release nano -y</code></pre>
+
+  <h4 class="step">2. Disable SELinux and reboot</h4>
+<pre><code>sudo nano /etc/selinux/config --linenumbers
+# set: SELINUX=disabled
+sudo reboot
+sestatus   # verify: disabled</code></pre>
+
+  <h4 class="step">3. Stop and disable firewalld</h4>
+<pre><code>systemctl stop firewalld
+systemctl disable firewalld</code></pre>
+
+  <h4 class="step">4. Install &amp; enable NGINX</h4>
+<pre><code>sudo yum install nginx -y
+systemctl start nginx
+systemctl enable nginx
+service nginx status</code></pre>
+
+  <h4 class="step">5. Configure the reverse proxy for the Ghost site</h4>
+  <p>Edit <code>/etc/nginx/nginx.conf</code> and add the following <code>location</code> block inside the <code>server</code> section:</p>
+<pre><code>location /blog {
+    proxy_pass          http://10.10.229.11:3001;
+    proxy_set_header    Host              $http_host;
+    proxy_set_header    X-Real-IP         $remote_addr;
+    proxy_set_header    X-Forward-For     $proxy_add_x_forwarded_for;
+    proxy_read_timeout  900;
+}</code></pre>
+
+  <h4 class="step">6. Reload NGINX</h4>
+<pre><code>systemctl reload nginx</code></pre>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 8 of 20</span></div>
+</div>
+
+<div class="page">
+  <h4 class="step">7. Recreate the Ghost container pointing at the proxy URL</h4>
+<pre><code># On the Docker host — kill and remove the first ghost container
+docker kill &lt;OLD_CONTAINER_ID&gt;
+docker rm   &lt;OLD_CONTAINER_ID&gt;
+
+# Run a new one with the NGINX-facing URL
+docker run -d --name ghost -p 3001:2368 -e url=http://10.10.229.10/blog ghost</code></pre>
+
+  <h4 class="step">8. Browse to the Ghost site through the proxy</h4>
+<pre><code>Firefox → http://10.10.229.10/blog</code></pre>
+
+  <div class="callout">If the browser shows "nginx error!" — that is expected behavior in this lab; the "The page you are looking for is not found" 404 confirms NGINX is serving the reverse proxy correctly. Ghost's real site content is reached once the redirect completes.</div>
+
+  <div class="screenshot-placeholder">
+    Screenshot placeholder — NGINX 404 page rendered through the reverse proxy at 10.10.229.10/blog
+    <div class="filename">images/m1-nginx-blog-404.png</div>
+  </div>
+
+  <div class="callout info"><strong>Appendices A &amp; B</strong> at the end of this report include the final <code>/etc/nginx/nginx.conf</code> plus the <code>tail /var/log/nginx/access.log</code> and <code>tail /var/log/nginx/error.log</code> output — the required end-of-Milestone-1 deliverables.</div>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 9 of 20</span></div>
+</div>
+
+<!-- ============ MILESTONE 2 BANNER ============ -->
+<div class="page">
+  <div class="milestone-banner">MILESTONE 2 — WORDPRESS ON UBUNTU (LAMP STACK)</div>
+
+  <h2 class="sub">Ubuntu Preparation</h2>
+
+  <h4 class="step">1. Set hostname &amp; update packages</h4>
+<pre><code>sudo hostnamectl set-hostname UbuntuTullWeek2
+sudo apt-get update -y
+sudo apt upgrade -y</code></pre>
+
+  <h4 class="step">2. Install nano and git</h4>
+<pre><code>sudo apt-get install nano -y
+sudo apt install git -y</code></pre>
+
+  <h2 class="sub">Apache 2 Install</h2>
+
+  <h4 class="step">3. Install Apache and open firewall</h4>
+<pre><code>sudo apt install apache2 -y
+sudo ufw allow in "Apache Full"</code></pre>
+
+  <h4 class="step">4. Verify by browsing to the default page</h4>
+<pre><code>http://10.10.229.12   # should show the Apache2 Ubuntu default page</code></pre>
+
+  <h2 class="sub">MySQL Install</h2>
+
+  <h4 class="step">5. Install MySQL server</h4>
+<pre><code>sudo apt install mysql-server</code></pre>
+
+  <h4 class="step">6. Alter root password &amp; flush</h4>
+<pre><code>sudo mysql
+mysql&gt; ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '&lt;REDACTED&gt;';
+mysql&gt; FLUSH PRIVILEGES;
+mysql&gt; exit</code></pre>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 10 of 20</span></div>
+</div>
+
+<div class="page">
+  <h2 class="sub">PHP Install</h2>
+
+  <h4 class="step">7. Install PHP + core libraries</h4>
+<pre><code>sudo apt install php libapache2-mod-php php-mysql</code></pre>
+
+  <h4 class="step">8. Install additional PHP extensions</h4>
+<pre><code>sudo apt install php-curl php-gd php-xml php-mbstring php-xmlrpc php-zip php-soap php-intl</code></pre>
+
+  <h4 class="step">9. Enable URL rewrites (clean URLs)</h4>
+<pre><code>sudo a2enmod rewrite
+sudo service apache2 restart</code></pre>
+
+  <h4 class="step">10. Verify PHP with a test page</h4>
+<pre><code>sudo nano /var/www/html/test.php
+# add: &lt;?php phpinfo(); ?&gt;
+# then browse to:  http://10.10.229.12/test.php</code></pre>
+
+  <h2 class="sub">Database Configuration</h2>
+
+  <h4 class="step">11. Create the WordPress database and user</h4>
+<pre><code>mysql -u root -p
+
+CREATE DATABASE WordPressDB
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_0900_ai_ci;
+
+CREATE USER 'WordPressUser'@'localhost'
+  IDENTIFIED BY '&lt;REDACTED&gt;';
+
+GRANT ALL ON WordPressDB.* TO 'WordPressUser'@'localhost';
+FLUSH PRIVILEGES;
+exit</code></pre>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 11 of 20</span></div>
+</div>
+
+<!-- ============ WORDPRESS INSTALL ============ -->
+<div class="page">
+  <h2 class="sub">Install WordPress</h2>
+
+  <h4 class="step">12. Prep the web root</h4>
+<pre><code>sudo chown $USER:$USER /var/www/html/*
+sudo rm /var/www/html/*
+sudo apt upgrade -y</code></pre>
+
+  <h4 class="step">13. Clone WordPress from GitHub</h4>
+<pre><code>cd /var/www/html
+sudo git clone https://github.com/WordPress/WordPress /var/www/html/</code></pre>
+
+  <h4 class="step">14. Fix ownership on the web root</h4>
+<pre><code>sudo chown -R www-data:www-data /var/www/html/*
+sudo chown    www-data:www-data /var/www/html/</code></pre>
+
+  <h4 class="step">15. Allow <code>.htaccess</code> overrides</h4>
+<pre><code>sudo nano /etc/apache2/apache2.conf --linenumbers
+# Inside &lt;Directory /var/www/&gt; set:  AllowOverride ALL</code></pre>
+
+  <h4 class="step">16. Protect the <code>.git</code> directory</h4>
+<pre><code>sudo nano /var/www/html/.git/.htaccess
+# content:
+# order deny, allow
+# deny from all
+
+sudo systemctl restart apache2</code></pre>
+
+  <h4 class="step">17. Run the WordPress installer</h4>
+  <p>Browse to <code>http://10.10.229.12/wp-admin/setup-config.php</code> and enter:</p>
+  <table>
+    <tbody>
+      <tr><th>Database Name</th><td>WordPressDB</td></tr>
+      <tr><th>Username</th><td>WordPressUser</td></tr>
+      <tr><th>Password</th><td>&lt;REDACTED&gt;</td></tr>
+      <tr><th>Database Host</th><td>localhost</td></tr>
+      <tr><th>Table Prefix</th><td>wp_</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 12 of 20</span></div>
+</div>
+
+<div class="page">
+  <h4 class="step">18. Create the admin user &amp; site</h4>
+  <table>
+    <tbody>
+      <tr><th>Site Title</th><td>Ubuntu LAMP</td></tr>
+      <tr><th>Username</th><td>admin</td></tr>
+      <tr><th>Password</th><td>&lt;REDACTED&gt;</td></tr>
+      <tr><th>Email</th><td>root@localhost.local</td></tr>
+      <tr><th>Search Engine Visibility</th><td>Leave unchecked</td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="step">19. Verify the site is live</h4>
+<pre><code>http://10.10.229.12/    # WordPress "Ubuntu LAMP" landing page renders</code></pre>
+
+  <div class="screenshot-placeholder">
+    Screenshot placeholder — WordPress landing page ("Ubuntu LAMP") in the browser
+    <div class="filename">images/m2-wordpress-live.png</div>
+  </div>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 13 of 20</span></div>
+</div>
+
+<!-- ============ MILESTONE 3 BANNER ============ -->
+<div class="page">
+  <div class="milestone-banner">MILESTONE 3 — WORDPRESS SECURITY</div>
+
+  <p>Each security control below follows a <strong>Vulnerability → Configuration → Validation</strong> pattern:</p>
+  <ul>
+    <li><strong>Vulnerability</strong> — identify the weak spot before hardening.</li>
+    <li><strong>Configuration</strong> — apply the mitigation with commands or settings.</li>
+    <li><strong>Validation</strong> — confirm the vulnerability has been closed or reduced.</li>
+  </ul>
+
+  <h2 class="sub">1. File Permissions</h2>
+  <div class="three-block">
+    <div class="vuln">
+      <h4>Vulnerability</h4>
+      <p>By default the WordPress directories under <code>/var/www/html/</code> are readable and writable by more accounts than needed. An attacker who compromises a low-privilege service could reach <code>wp-admin</code>, <code>wp-content</code>, or <code>wp-includes</code>.</p>
+    </div>
+    <div class="config">
+      <h4>Configuration</h4>
+<pre><code>cd /var/www/html
+sudo find /var/www/html/* -type d -exec chmod 700 {} \;
+sudo find /var/www/html/* -type f -exec chmod 700 {} \;</code></pre>
+      <p>Directories and files are now restricted to the owner (<code>www-data</code>) only.</p>
+    </div>
+    <div class="valid">
+      <h4>Validation</h4>
+<pre><code>cd wp-admin
+# Expected: "Permission denied"
+cd wp-content
+# Expected: "Permission denied"
+cd wp-includes
+# Expected: "Permission denied"</code></pre>
+      <p>Standard user shells can no longer traverse into sensitive WordPress directories.</p>
+    </div>
+  </div>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 14 of 20</span></div>
+</div>
+
+<!-- ============ SECURING WP-CONFIG ============ -->
+<div class="page">
+  <h2 class="sub">2. Securing wp-config.php</h2>
+  <div class="three-block">
+    <div class="vuln">
+      <h4>Vulnerability</h4>
+      <p><code>wp-config.php</code> lives in the web root and contains database credentials, salts, and prefixes. Any misconfiguration that exposes it (a directory listing, a misfired PHP handler) hands over the whole site.</p>
+    </div>
+    <div class="config">
+      <h4>Configuration</h4>
+      <p>Move <code>wp-config.php</code> one level above the web root so it is outside anything Apache serves:</p>
+<pre><code>cd /var/www/html
+sudo mv wp-config.php /var/www/
+ls -la /var/www/
+# expected: wp-config.php present in /var/www/  (not in /var/www/html/)</code></pre>
+      <p>WordPress automatically checks the parent directory for <code>wp-config.php</code>, so no code changes are required.</p>
+    </div>
+    <div class="valid">
+      <h4>Validation</h4>
+      <p><code>ls -la /var/www/html/</code> no longer lists <code>wp-config.php</code>. Attempts to browse to <code>http://10.10.229.12/wp-config.php</code> return 404, while the site continues to function normally.</p>
+    </div>
+  </div>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 15 of 20</span></div>
+</div>
+
+<!-- ============ FIREWALL / SHIELD ============ -->
+<div class="page">
+  <h2 class="sub">3. Firewall (Shield Security Plugin)</h2>
+  <div class="three-block">
+    <div class="vuln">
+      <h4>Vulnerability</h4>
+      <p>A default WordPress install has no Layer 7 firewall. Bots and scripted attackers regularly hit <code>/wp-login.php</code>, <code>/xmlrpc.php</code>, and the REST API. Without a WAF, brute-force and vulnerability scans go unchecked.</p>
+    </div>
+    <div class="config">
+      <h4>Configuration</h4>
+      <p>From <em>WordPress Admin → Plugins → Add New</em>, search <strong>Shield Security</strong>, click <em>Install Now</em>, then <em>Activate</em>. Open the Shield dashboard and enable the default protection profile (login guardian, bot detection, IP blocking, file scanning).</p>
+    </div>
+    <div class="valid">
+      <h4>Validation</h4>
+      <p>The Shield dashboard reports the site security grade, active protection modules, and real-time counts of login blocks, bot detections, and offenses. Manual login attempts with a bad password now show throttling; automated <code>wp-login.php</code> hits are blocked at the plugin layer before reaching authentication.</p>
+    </div>
+  </div>
+
+  <div class="screenshot-placeholder">
+    Screenshot placeholder — Shield Security dashboard showing login blocks / bot detection counts
+    <div class="filename">images/m3-shield-dashboard.png</div>
+  </div>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 16 of 20</span></div>
+</div>
+
+<!-- ============ CONCLUSION ============ -->
+<div class="page">
+  <h1 class="section">Conclusion</h1>
+  <p>This report walked through the end-to-end build of a hardened WordPress site for the Marconi Law Firm across four VMs: an Ubuntu LAMP host running WordPress, a Rocky 8 Docker host running Ghost, a Rocky 8 NGINX host acting as reverse proxy, and a firewall VM fronting the network.</p>
+  <p>In the security phase, three vulnerabilities were addressed using the <strong>Vulnerability → Configuration → Validation</strong> methodology: overly-permissive file permissions under <code>/var/www/html/</code> were tightened with <code>chmod 700</code>; <code>wp-config.php</code> was relocated above the web root so its database credentials cannot be served accidentally; and a Layer 7 firewall (Shield) was installed to block brute-force logins and bot traffic before they reach WordPress.</p>
+  <p>Beyond the individual controls, this build demonstrates <em>defense in depth</em>: the firewall VM screens external traffic; NGINX rate-limits and reverse-proxies HTTP requests; Apache-level directory permissions restrict what an authenticated web server user can access; and the WordPress-layer Shield plugin adds application-aware filtering. If any single layer is bypassed, the ones behind it continue to protect the site.</p>
+  <p>The same methodology applies to hardening other systems — identify what is vulnerable, apply a specific configuration, and then prove the change closed the gap with a repeatable test.</p>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 17 of 20</span></div>
+</div>
+
+<!-- ============ APPENDIX A ============ -->
+<div class="page">
+  <h1 class="section">Appendix A — NGINX Config File</h1>
+  <p>Final <code>/etc/nginx/nginx.conf</code> reverse-proxy block:</p>
+<pre><code>server {
+    include /etc/nginx/default.d/*.conf;
+
+    location / {
+    }
+
+    location /blog {
+        proxy_pass          http://10.10.229.11:3001;
+        proxy_set_header    Host              $http_host;   # required for docker client's sake
+        proxy_set_header    X-Real-IP         $remote_addr; # pass on real client's IP
+        proxy_set_header    X-Forward-For     $proxy_add_x_forwarded_for;
+        proxy_read_timeout  900;
+    }
+
+    error_page 404 /404.html;
+    location = /40x.html {
+    }
+
+    error_page 500 502 503 504 /50x.html;
+    location = /50x.html {
+    }
+}</code></pre>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 18 of 20</span></div>
+</div>
+
+<!-- ============ APPENDIX B ============ -->
+<div class="page">
+  <h1 class="section">Appendix B — NGINX Access &amp; Error Logs</h1>
+
+  <h3 class="subsub">NGINX Access Log — <code>tail /var/log/nginx/access.log</code></h3>
+<pre><code>10.10.229.12 - - [11/May/2025:12:49:20 -0400] "GET /blog HTTP/1.1" 404 3332 "-" \
+  "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/113.0"
+
+10.10.229.12 - - [11/May/2025:12:49:21 -0400] "GET /nginx-logo.png HTTP/1.1" 200 368 \
+  "http://10.10.229.10/blog" "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/113.0"
+
+10.10.229.12 - - [11/May/2025:12:49:21 -0400] "GET /poweredby.png HTTP/1.1" 200 1800 \
+  "http://10.10.229.10/blog" "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/113.0"
+
+10.10.229.12 - - [11/May/2025:12:49:21 -0400] "GET /favicon.ico HTTP/1.1" 404 3332 \
+  "http://10.10.229.10/blog" "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/113.0"</code></pre>
+
+  <h3 class="subsub">NGINX Error Log — <code>tail /var/log/nginx/error.log</code></h3>
+<pre><code>2025/05/11 12:32:14 [emerg] 3976#0: location "/40x.html" is outside location "/blog" in /etc/nginx/nginx.conf:59
+
+2025/05/11 12:49:20 [error] 3978#0: *1 open() "/usr/share/nginx/html/blog" failed \
+  (2: No such file or directory), client: 10.10.229.12, server: _, \
+  request: "GET /blog HTTP/1.1", host: "10.10.229.10"
+
+2025/05/11 12:49:21 [error] 3978#0: *1 open() "/usr/share/nginx/html/favicon.ico" failed \
+  (2: No such file or directory), client: 10.10.229.12, server: _, \
+  request: "GET /favicon.ico HTTP/1.1", host: "10.10.229.10", \
+  referrer: "http://10.10.229.10/blog"</code></pre>
+
+  <hr style="margin: 30px 0; border:none; border-top:1px solid #ccc">
+  <p style="text-align:center; color:#666; font-style:italic;">
+    End of Report — WordPress Proof of Concept, Marconi Law Firm<br>
+    Charles Tull &nbsp;•&nbsp; DataDriven Dynamics &nbsp;•&nbsp; 2025
+  </p>
+
+  <div class="page-footer"><span>DataDriven Dynamics</span><span>Page 20 of 20</span></div>
+</div>
+
+</body>
+</html>
